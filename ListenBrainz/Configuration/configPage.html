@@ -1,32 +1,32 @@
 ﻿<div is="emby-scroller" class="view flex flex-direction-column scrollFrameY flex-grow" data-horizontal="false" data-forcescrollbar="true" data-centerfocus="true" data-bindheader="true" data-controller="__plugin/listenbrainzjs" data-title="ListenBrainz">
-    <div class="scrollSlider flex-grow flex-direction-column padded-left padded-left-page padded-right padded-top-page padded-bottom-page">
+    <div class="scrollSlider flex-grow flex-direction-column padded-left padded-left-page padded-right padded-top-page padded-bottom-page settingsContainer">
 
-        <form class="auto-center">
+        <form class="auto-center fieldsets">
 
-            <div class="inputContainer">
-                <input is="emby-input" class="username" name="username" type="text" label="Username:" />
-            </div>
-            <div class="inputContainer">
-                <input is="emby-input" class="password" name="password" type="text" label="User token:" />
-                <div class="fieldDescription">
-                    <a is="emby-linkbutton" class="button-link" target="_blank" href="https://listenbrainz.org">${Register}</a>
+            <fieldset>
+                <div class="fieldset-fields">
+                    <div class="inputContainer fieldset-field">
+                        <input is="emby-input" class="username" name="username" type="text" label="Username:" />
+                    </div>
+                    <div class="inputContainer fieldset-field">
+                        <input is="emby-input" class="password" name="password" type="text" label="User token:" />
+                        <div class="fieldDescription">
+                            <a is="emby-linkbutton" class="button-link" target="_blank" href="https://listenbrainz.org">${Register}</a>
+                        </div>
+                    </div>
+                    <label class="toggleContainer fieldset-field">
+                        <input is="emby-toggle" type="checkbox" class="optionScrobble" name="optionScrobble" checked />
+                        <span>Enable Scrobbling for this user?</span>
+                    </label>
+
+                    <div class="inputContainer fieldset-field">
+                        <input is="emby-input" type="text" class="txtUrl" label="ListenBrainz api url" />
+                        <div class="fieldDescription">Optional. Enter a custom api url if desired.</div>
+                    </div>
                 </div>
-            </div>
-            <div class="checkboxContainer">
-                <label>
-                    <input is="emby-checkbox" type="checkbox" class="optionScrobble" name="optionScrobble" checked />
-                    <span>Enable Scrobbling for this user?</span>
-                </label>
-            </div>
+            </fieldset>
 
-            <div class="inputContainer">
-                <input is="emby-input" type="text" class="txtUrl" label="ListenBrainz api url" />
-                <div class="fieldDescription">Optional. Enter a custom api url if desired.</div>
-            </div>
-
-            <div>
-                <button is="emby-button" type="submit" class="raised button-submit block"><span>${Save}</span></button>
-            </div>
+            <button is="emby-button" type="submit" class="raised button-submit block fieldsets-item"><span>${Save}</span></button>
         </form>
     </div>
 </div>
