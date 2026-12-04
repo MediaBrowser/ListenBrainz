@@ -1,4 +1,4 @@
-﻿define(['baseView', 'loading', 'emby-input', 'emby-button', 'emby-toggle', 'emby-scroller', 'emby-select'], function (BaseView, loading) {
+﻿define(['baseView', 'loading', 'formHelper', 'emby-input', 'emby-button', 'emby-toggle', 'emby-scroller', 'emby-select'], function (BaseView, loading, formHelper) {
     'use strict';
 
     function onSubmit(ev) {
@@ -20,7 +20,7 @@
 
             ApiClient.updateTypedUserSettings(currentUserId, 'listenbrainz', currentUserConfig).then(
                 function (result) {
-                    Dashboard.processPluginConfigurationUpdateResult(result);
+                    formHelper.handleConfigurationSavedResponse(result);
                     loadConfiguration(currentUserId, form);
                 }
             );
